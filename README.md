@@ -47,7 +47,7 @@ Instalasi dan Konfigurasi
 
 - PHP 8.2 atau lebih tinggi
 - Composer 2.x
-- Node.js 18.x atau lebih tinggi dengan npm
+- Node.js 20.19 atau lebih tinggi dengan npm
 - PostgreSQL 13.x atau lebih tinggi
 
 ### Langkah Instalasi
@@ -104,7 +104,33 @@ Perintah ini akan menjalankan:
 - Laravel Development Server
 - Vite Development Server
 - Queue Worker
-- LKredensial Akun Default
+- Laravel Pail (log)
+
+Alternatif (manual, gunakan terminal terpisah):
+
+**Terminal 1 - Laravel Development Server:**
+```bash
+php artisan serve
+```
+
+**Terminal 2 - Queue Worker:**
+```bash
+php artisan queue:listen --tries=1
+```
+
+**Terminal 3 - Vite Development Server:**
+```bash
+npm run dev
+```
+
+#### Akses Aplikasi
+
+Setelah menjalankan server, akses aplikasi melalui browser:
+```
+http://127.0.0.1:8000
+```
+
+## Kredensial Akun Default
 
 Database seeding akan membuat beberapa akun pengguna untuk keperluan testing dan development.
 
@@ -127,28 +153,8 @@ Database seeding akan membuat beberapa akun pengguna untuk keperluan testing dan
 - `ahmad.yani@clinic.com`
 - `dewi.lestari@yahoo.com`
 - `rizki.pratama@outlook.com`
-```bash
-php artisan serve
-```
 
-**Terminal 2 - Queue Worker:**
-```bash
-php artisan queue:listen --tries=1
-```
-
-**Terminal 3 - Vite Development Server:**
-```bash
-npm run dev
-```
-
-#### Akses Aplikasi
-
-Setelah menjalankan server, akses aplikasi melalui browser:
-```
-http://127.0.0.1:8000
-``
-Alternatif (manual, gunakan terminal terpisah):
-```Dokumentasi API
+## Dokumentasi API
 
 Aplikasi menyediakan RESTful API yang diakses melalui prefix `/api`. Autentikasi menggunakan Laravel Sanctum dengan metode stateful (session-based), sehingga pengujian dapat dilakukan langsung melalui browser atau tools seperti Postman.
 
